@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- ✏️ EDIT: title, description, canonical URL and social image -->
+  <title>How to read a regulator&#x27;s security requirements · cloverlog</title>
+  <meta name="description" content="Turning a dense regulatory text into a control map you can actually audit against.">
+  <meta name="author" content="Clover">
+  <link rel="canonical" href="https://cloverlog.io/articles/reading-regulatory-requirements.html">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="cloverlog">
+  <meta property="og:title" content="How to read a regulator&#x27;s security requirements">
+  <meta property="og:description" content="Turning a dense regulatory text into a control map you can actually audit against.">
+  <meta property="og:url" content="https://cloverlog.io/articles/reading-regulatory-requirements.html">
+  <meta property="og:image" content="https://cloverlog.io/assets/images/og/reading-regulatory-requirements.png">
+  <meta property="article:published_time" content="2026-11-30">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <meta name="theme-color" content="#F4EEE3">
+  <link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/source-serif-4-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script src="../assets/js/theme.js"></script>
+</head>
+
+<!-- ✏️ EDIT: data-slug must match the file name and the "slug" in assets/js/articles.js -->
+<body data-root="../" data-slug="reading-regulatory-requirements">
+  <a class="skip-link" href="#article-body">Skip to article</a>
+
+  <header class="site-header">
+    <div class="wrap site-header__inner">
+      <a class="brand" href="../index.html" aria-label="cloverlog, home">
+        <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2.5 28 9.25v13.5L16 29.5 4 22.75V9.25z" fill="#D3E6B5" stroke="#1F1C17" stroke-width="1.6" stroke-linejoin="round"/><path d="M16 9.5c2.2-2.6 5.8-.9 4.6 2.2 3.1-1.2 4.8 2.4 2.2 4.3 2.6 1.9.9 5.5-2.2 4.3 1.2 3.1-2.4 4.8-4.6 2.2-2.2 2.6-5.8.9-4.6-2.2-3.1 1.2-4.8-2.4-2.2-4.3-2.6-1.9-.9-5.5 2.2-4.3C10.2 8.6 13.8 6.9 16 9.5z" fill="#FBF7F0" stroke="#1F1C17" stroke-width="1.4" stroke-linejoin="round"/><circle cx="16" cy="16" r="1.8" fill="#1F1C17"/></svg>
+        <span class="brand__name">clover<span>log</span></span>
+      </a>
+
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="../index.html#library" aria-current="page">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 3.5h4.5c.8 0 1.5.7 1.5 1.5v8.5c0-.8-.7-1.5-1.5-1.5H2zM14 3.5H9.5C8.7 3.5 8 4.2 8 5v8.5c0-.8.7-1.5 1.5-1.5H14z"/></svg>
+            <span>Articles</span></a></li>
+          <li><a href="../index.html#about">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="5.5" r="2.5"/><path d="M3 14c.6-2.6 2.6-4 5-4s4.4 1.4 5 4"/></svg>
+            <span>About</span></a></li>
+          <li><a href="../index.html#contact">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="3.5" width="12" height="9" rx="1.5"/><path d="m2.5 4.5 5.5 4 5.5-4"/></svg>
+            <span>Contact</span></a></li>
+        </ul>
+      </nav>
+
+      <div class="header-tools">
+        <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Toggle dark mode">
+          <svg class="icon-moon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M16 12.5A6.5 6.5 0 0 1 7.5 4a6.5 6.5 0 1 0 8.5 8.5z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="3.5"/><path d="M10 1.5v2M10 16.5v2M1.5 10h2M16.5 10h2M4 4l1.4 1.4M14.6 14.6 16 16M16 4l-1.4 1.4M5.4 14.6 4 16"/></svg>
+        </button>
+        <a class="byline" href="../index.html#about">
+          <span class="byline__avatar" aria-hidden="true">C</span>
+          <span class="byline__text">written by<strong>@clover</strong></span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="wrap">
+
+      <!-- ===== Article header ===== -->
+      <header class="article-head">
+        <!-- ✏️ EDIT: topic name + ?topic=<id> (ids are listed in assets/js/articles.js) -->
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <a href="../index.html">Home</a><span aria-hidden="true">/</span>
+          <a href="../index.html?topic=grc#library">GRC</a><span aria-hidden="true">/</span>
+          <b aria-current="page">Control mapping</b>
+        </nav>
+
+        <div class="article-head__row">
+          <div>
+            <h1>How to read a regulator&#x27;s security requirements</h1>
+            <p class="article-head__subtitle">Turning a dense regulatory text into a control map you can actually audit against.</p>
+          </div>
+          <div class="article-head__pills">
+            <!-- Reading time is calculated automatically -->
+            <span class="pill tone-peach" data-reading-time hidden>
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M8 4.5V8l2.5 1.5"/></svg><span></span></span>
+            <a class="pill tone-sage" href="../index.html?topic=grc#library">GRC</a>
+            <span class="pill">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="1.5"/><path d="M2 6.5h12M5 1.5v3M11 1.5v3"/></svg>
+              <time datetime="2026-11-30">30 Nov 2026</time></span>
+          </div>
+        </div>
+
+        <!-- ✏️ EDIT: tags (optional) -->
+        <ul class="article-head__tags" aria-label="Tags">
+          <li class="tag">#Compliance</li>
+          <li class="tag">#Control mapping</li>
+          <li class="tag">#Financial sector</li>
+        </ul>
+      </header>
+
+      <!-- ===== Cover poster ===== -->
+      <!-- ✏️ EDIT: cover path + alt text. Any image size works; 16:8 looks best. -->
+      <figure class="cover">
+        <img src="../assets/images/covers/reading-regulatory-requirements.svg" alt="A stack of regulation pages connected by a line to a grid of control blocks" width="1600" height="800" fetchpriority="high">
+        <figcaption><span class="dot" aria-hidden="true"></span> Requirements go in, controls come out</figcaption>
+      </figure>
+
+      <div class="article-layout">
+
+        <!-- ===== Article body: write your article here ===== -->
+        <div class="prose" id="article-body">
+
+          <p class="lead">Regulatory security requirements are written to be legally precise, not easy to implement. If you read them like a checklist, you'll end up with a document that says "compliant" and a bank that isn't.</p>
+
+          <p>When you first open a regulator's information security requirements, it looks like a wall of "shall" statements. Some are one line long. Others pack an owner, an action, a frequency and an exception into a single sentence. The common reaction is to paste them into a spreadsheet and add a "Compliant: Yes/No" column. That spreadsheet tells you nothing about <em>how</em> you comply, or how you'd prove it.</p>
+
+          <p>This article describes the method I use instead. It has five steps that turn a requirement into a control map: a table where every obligation points to a specific control, an owner and the evidence an auditor will ask for.</p>
+
+          <aside class="callout tone-lavender">
+            <span class="callout__icon"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M8 1.5v3M8 11.5v3M1.5 8h3M11.5 8h3M3.4 3.4l2 2M10.6 10.6l2 2M12.6 3.4l-2 2M5.4 10.6l-2 2"/></svg></span>
+            <div><span class="label">Key idea</span><p>A requirement is not a control. Break each obligation into statements you can test, then map every statement to a control that produces evidence.</p></div>
+          </aside>
+
+          <h2 id="decompose"><span class="num">01</span>Decompose every obligation</h2>
+
+          <p>Take one requirement and split it into its grammatical parts. Almost every regulatory sentence answers some of these questions: <strong>who</strong> must act, <strong>what</strong> they must do, to <strong>which</strong> assets, <strong>how often</strong>, and under <strong>what conditions</strong>.</p>
+
+          <p>Here is a typical example of the kind of sentence you'll find in a financial-sector regulation:</p>
+
+          <blockquote>The bank shall review user access rights to critical information systems at least every six months and promptly revoke rights that are no longer required.
+            <cite>Illustrative requirement, paraphrased</cite></blockquote>
+
+          <p>That single sentence actually contains two separate obligations:</p>
+
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Part</th><th>Statement 1</th><th>Statement 2</th></tr></thead>
+              <tbody>
+                <tr><td>Who</td><td>The bank (in practice, the system owner)</td><td>The bank (in practice, IAM / IT)</td></tr>
+                <tr><td>What</td><td>Review user access rights</td><td>Revoke rights no longer required</td></tr>
+                <tr><td>Scope</td><td>Critical information systems</td><td>Same scope</td></tr>
+                <tr><td>When</td><td>At least every six months</td><td>"Promptly" (needs an internal definition)</td></tr>
+              </tbody>
+              <caption>One sentence, two testable statements</caption>
+            </table>
+          </div>
+
+          <p>Notice the word <em>promptly</em>. Vague terms like "promptly", "regularly", "appropriate" and "adequate" are where audits are lost. For each one, write down the internal definition your organisation commits to (for example, "within 2 business days of a ticket being raised") and keep it in your policy.</p>
+
+          <h2 id="classify"><span class="num">02</span>Classify the statements</h2>
+
+          <p>Next, tag each statement so you can see the shape of the whole regulation. I use two simple labels:</p>
+
+          <ul>
+            <li><strong>Layer:</strong> governance (policies, roles, approvals), operational (processes people run), or technical (configurations and tools).</li>
+            <li><strong>Function:</strong> preventive, detective or corrective.</li>
+          </ul>
+
+          <p>After a few dozen statements, patterns appear. Some regulations are heavy on governance and light on technical detail, which means the evidence you need will mostly be documents and records rather than screenshots of configurations. This also tells you who to talk to first.</p>
+
+          <h2 id="map"><span class="num">03</span>Map to a framework you already use</h2>
+
+          <p>Don't build controls from scratch for every regulator. Map each statement to a control in a framework you already run, so one control can satisfy several requirements. For the access-review example:</p>
+
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Framework</th><th>Closest control</th></tr></thead>
+              <tbody>
+                <tr><td>ISO/IEC 27001:2022</td><td>Annex A 5.18 — Access rights</td></tr>
+                <tr><td>NIST SP 800-53 Rev. 5</td><td>AC-2 — Account Management</td></tr>
+                <tr><td>CIS Controls v8</td><td>Control 6 — Access Control Management</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>The mapping is useful in both directions. When an auditor asks "how do you meet requirement X?", you point to the control. When the control fails a test, you immediately know which regulatory obligations are affected.</p>
+
+          <figure class="figure--wide">
+            <img src="../assets/images/reading-regulatory-requirements/requirement-to-evidence.svg" alt="Diagram: one requirement splits into who, what and when statements, which point to one control, which produces evidence" width="960" height="300" loading="lazy">
+            <figcaption><b>Fig. 1</b> — One requirement, decomposed into statements, mapped to a single control and the evidence it produces.</figcaption>
+          </figure>
+
+          <h2 id="evidence"><span class="num">04</span>Decide what counts as evidence</h2>
+
+          <p>This is the step most teams skip, and it's where SOC experience helps most. Before you agree that a control exists, ask: <em>what artifact proves it ran, and when?</em></p>
+
+          <ul>
+            <li><strong>Design evidence</strong> shows the control is defined: a policy clause, a procedure, a RACI.</li>
+            <li><strong>Operating evidence</strong> shows it actually happened: a signed review report, tickets for revoked accounts, a log export with timestamps.</li>
+          </ul>
+
+          <p>If the only evidence is "the team says they do it", the control doesn't exist yet as far as an audit is concerned.</p>
+
+          <h3 id="evidence-questions">Questions to ask a control owner</h3>
+          <ol>
+            <li>When did this last run, and can you show me the output?</li>
+            <li>Who approves the result, and where is that approval recorded?</li>
+            <li>What happens when the review finds something? Show me one example.</li>
+          </ol>
+
+          <h2 id="control-map"><span class="num">05</span>Build the control map</h2>
+
+          <p>Now put it together. A control map can be a spreadsheet, but keep the columns strict. Each row is one statement:</p>
+
+          <pre data-lang="csv"><code><span class="f">req_id</span>,<span class="f">statement</span>,<span class="f">control</span>,<span class="f">owner</span>,<span class="f">evidence</span>,<span class="f">frequency</span>,<span class="f">status</span>
+<span class="k">REQ-4.2a</span>,<span class="s">Review access to critical systems</span>,AC-02,System owner,Signed review report,6 months,Implemented
+<span class="k">REQ-4.2b</span>,<span class="s">Revoke unneeded rights within 2 days</span>,AC-03,IAM team,Revocation tickets,Per event,Partial</code></pre>
+
+          <p>Two rules keep the map useful. First, one statement per row, never one requirement per row. Second, the status column only changes when the evidence column does. If nobody can produce the artifact, the status is not "Implemented".</p>
+
+          <aside class="callout tone-sage">
+            <span class="callout__icon"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M8 1.5v3M8 11.5v3M1.5 8h3M11.5 8h3M3.4 3.4l2 2M10.6 10.6l2 2M12.6 3.4l-2 2M5.4 10.6l-2 2"/></svg></span>
+            <div><span class="label">In practice</span><p>Start with the ten requirements you think are most at risk, not the whole regulation. A small map with real evidence is worth more than a complete map full of assumptions.</p></div>
+          </aside>
+
+          <h2 id="closing"><span class="num">06</span>What this gives you</h2>
+
+          <p>Once the map exists, gap analysis, audit preparation and risk reporting all become queries against the same table. In the next article in this series, I'll show how to score each gap so you can explain to management which ones matter first.</p>
+
+          <hr>
+
+          <h2 id="references">References</h2>
+          <ol class="references">
+            <li>ISO — <a href="https://www.iso.org/standard/27001" target="_blank" rel="noopener">ISO/IEC 27001:2022 Information security management systems</a></li>
+            <li>NIST — <a href="https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final" target="_blank" rel="noopener">SP 800-53 Rev. 5, Security and Privacy Controls</a></li>
+            <li>NIST — <a href="https://www.nist.gov/cyberframework" target="_blank" rel="noopener">Cybersecurity Framework (CSF) 2.0</a></li>
+            <li>CIS — <a href="https://www.cisecurity.org/controls" target="_blank" rel="noopener">CIS Critical Security Controls</a></li>
+          </ol>
+        </div>
+
+        <!-- ===== Sidebar: table of contents is built from your <h2>/<h3> headings ===== -->
+        <aside class="article-aside" aria-label="Article tools">
+          <nav class="toc panel" aria-label="Table of contents">
+            <div class="toc__head"><span class="label">In this article</span><span data-toc-count></span></div>
+            <ol data-toc></ol>
+            <div class="progress" aria-hidden="true"><span data-progress></span></div>
+          </nav>
+          <div class="share panel">
+            <span class="label">Share</span>
+            <button class="btn btn--ghost" type="button" data-copy-link><span>Copy link</span>
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="1.5"/><path d="M11 5V3.5C11 2.7 10.3 2 9.5 2h-6C2.7 2 2 2.7 2 3.5v6c0 .8.7 1.5 1.5 1.5H5"/></svg></button>
+            <a class="btn btn--ghost" data-share-linkedin href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fcloverlog.io%2Farticles%2Freading-regulatory-requirements.html" target="_blank" rel="noopener"><span>Share on LinkedIn</span>
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+          </div>
+        </aside>
+      </div>
+    </article>
+
+    <!-- ===== Previous / next — filled automatically from assets/js/articles.js ===== -->
+    <div class="wrap">
+      <nav class="pager" data-pager aria-label="More articles"></nav>
+      <div class="back-home"><a class="btn" href="../index.html#library">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M13 8H3M7 4 3 8l4 4"/></svg>
+        All articles</a></div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap site-footer__inner">
+      <p>© <span data-year>2026</span> Clover · cloverlog.io · Written by hand and hosted on GitHub Pages.</p>
+      <ul data-links></ul>
+    </div>
+  </footer>
+
+  <script src="../assets/js/articles.js"></script>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

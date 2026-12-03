@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- ✏️ EDIT: title, description, canonical URL and social image -->
+  <title>Pipe by Pipe #1: thinking in stats · cloverlog</title>
+  <meta name="description" content="Reading Splunk SPL left to right, one pipe at a time, using the Boss of the SOC dataset.">
+  <meta name="author" content="Clover">
+  <link rel="canonical" href="https://cloverlog.io/articles/pipe-by-pipe-01-stats.html">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="cloverlog">
+  <meta property="og:title" content="Pipe by Pipe #1: thinking in stats">
+  <meta property="og:description" content="Reading Splunk SPL left to right, one pipe at a time, using the Boss of the SOC dataset.">
+  <meta property="og:url" content="https://cloverlog.io/articles/pipe-by-pipe-01-stats.html">
+  <meta property="og:image" content="https://cloverlog.io/assets/images/og/pipe-by-pipe-01-stats.png">
+  <meta property="article:published_time" content="2026-10-20">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <meta name="theme-color" content="#F4EEE3">
+  <link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/source-serif-4-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script src="../assets/js/theme.js"></script>
+</head>
+
+<!-- ✏️ EDIT: data-slug must match the file name and the "slug" in assets/js/articles.js -->
+<body data-root="../" data-slug="pipe-by-pipe-01-stats">
+  <a class="skip-link" href="#article-body">Skip to article</a>
+
+  <header class="site-header">
+    <div class="wrap site-header__inner">
+      <a class="brand" href="../index.html" aria-label="cloverlog, home">
+        <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2.5 28 9.25v13.5L16 29.5 4 22.75V9.25z" fill="#D3E6B5" stroke="#1F1C17" stroke-width="1.6" stroke-linejoin="round"/><path d="M16 9.5c2.2-2.6 5.8-.9 4.6 2.2 3.1-1.2 4.8 2.4 2.2 4.3 2.6 1.9.9 5.5-2.2 4.3 1.2 3.1-2.4 4.8-4.6 2.2-2.2 2.6-5.8.9-4.6-2.2-3.1 1.2-4.8-2.4-2.2-4.3-2.6-1.9-.9-5.5 2.2-4.3C10.2 8.6 13.8 6.9 16 9.5z" fill="#FBF7F0" stroke="#1F1C17" stroke-width="1.4" stroke-linejoin="round"/><circle cx="16" cy="16" r="1.8" fill="#1F1C17"/></svg>
+        <span class="brand__name">clover<span>log</span></span>
+      </a>
+
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="../index.html#library" aria-current="page">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 3.5h4.5c.8 0 1.5.7 1.5 1.5v8.5c0-.8-.7-1.5-1.5-1.5H2zM14 3.5H9.5C8.7 3.5 8 4.2 8 5v8.5c0-.8.7-1.5 1.5-1.5H14z"/></svg>
+            <span>Articles</span></a></li>
+          <li><a href="../index.html#about">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="5.5" r="2.5"/><path d="M3 14c.6-2.6 2.6-4 5-4s4.4 1.4 5 4"/></svg>
+            <span>About</span></a></li>
+          <li><a href="../index.html#contact">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="3.5" width="12" height="9" rx="1.5"/><path d="m2.5 4.5 5.5 4 5.5-4"/></svg>
+            <span>Contact</span></a></li>
+        </ul>
+      </nav>
+
+      <div class="header-tools">
+        <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Toggle dark mode">
+          <svg class="icon-moon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M16 12.5A6.5 6.5 0 0 1 7.5 4a6.5 6.5 0 1 0 8.5 8.5z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="3.5"/><path d="M10 1.5v2M10 16.5v2M1.5 10h2M16.5 10h2M4 4l1.4 1.4M14.6 14.6 16 16M16 4l-1.4 1.4M5.4 14.6 4 16"/></svg>
+        </button>
+        <a class="byline" href="../index.html#about">
+          <span class="byline__avatar" aria-hidden="true">C</span>
+          <span class="byline__text">written by<strong>@clover</strong></span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="wrap">
+
+      <!-- ===== Article header ===== -->
+      <header class="article-head">
+        <!-- ✏️ EDIT: topic name + ?topic=<id> (ids are listed in assets/js/articles.js) -->
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <a href="../index.html">Home</a><span aria-hidden="true">/</span>
+          <a href="../index.html?topic=cybersecurity#library">Cybersecurity</a><span aria-hidden="true">/</span>
+          <b aria-current="page">Pipe by Pipe #1</b>
+        </nav>
+
+        <div class="article-head__row">
+          <div>
+            <h1>Pipe by Pipe #1: thinking in stats</h1>
+            <p class="article-head__subtitle">Reading Splunk SPL left to right, one pipe at a time, using the Boss of the SOC dataset.</p>
+          </div>
+          <div class="article-head__pills">
+            <!-- Reading time is calculated automatically -->
+            <span class="pill tone-peach" data-reading-time hidden>
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M8 4.5V8l2.5 1.5"/></svg><span></span></span>
+            <a class="pill tone-lavender" href="../index.html?topic=cybersecurity#library">Cybersecurity</a>
+            <span class="pill">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="1.5"/><path d="M2 6.5h12M5 1.5v3M11 1.5v3"/></svg>
+              <time datetime="2026-10-20">20 Oct 2026</time></span>
+          </div>
+        </div>
+
+        <!-- ✏️ EDIT: tags (optional) -->
+        <ul class="article-head__tags" aria-label="Tags">
+          <li class="tag">#Splunk</li>
+          <li class="tag">#SPL</li>
+          <li class="tag">#Threat hunting</li>
+        </ul>
+      </header>
+
+      <!-- ===== Cover poster ===== -->
+      <!-- ✏️ EDIT: cover path + alt text. Any image size works; 16:8 looks best. -->
+      <figure class="cover">
+        <img src="../assets/images/covers/pipe-by-pipe-01-stats.svg" alt="A large slab of events narrowing through pipes into a small results table" width="1600" height="800" fetchpriority="high">
+        <figcaption><span class="dot" aria-hidden="true"></span> search | stats | table</figcaption>
+      </figure>
+
+      <div class="article-layout">
+
+        <!-- ===== Article body: write your article here ===== -->
+        <div class="prose" id="article-body">
+
+          <p class="lead">SPL reads left to right. Each pipe takes a table of results, changes it, and hands a new table to the next command. Once you see searches that way, they stop looking like magic incantations.</p>
+
+          <p><strong>Pipe by Pipe</strong> is a series where we build real investigative searches one command at a time, using Splunk's <em>Boss of the SOC</em> (BOTS) dataset. In this first part we focus on the most important command in SPL: <code>stats</code>.</p>
+
+          <h2 id="pipeline"><span class="num">01</span>The pipeline mental model</h2>
+
+          <p>Every SPL search starts with a <strong>base search</strong> that pulls raw events from an index. Everything after the first <code>|</code> is a transformation.</p>
+
+          <pre data-lang="spl"><code><span class="f">index</span>=<span class="s">botsv1</span> <span class="f">sourcetype</span>=<span class="s">stream:http</span> <span class="f">dest_ip</span>=<span class="s">"192.168.250.70"</span>
+<span class="k">| stats</span> count <span class="k">by</span> src_ip
+<span class="k">| sort</span> - count</code></pre>
+
+          <p>Read it as three steps:</p>
+          <ol>
+            <li>Get HTTP events sent to the web server at <code>192.168.250.70</code>.</li>
+            <li>Collapse them into one row per source IP, with a count.</li>
+            <li>Put the busiest sources first.</li>
+          </ol>
+
+          <p>In BOTS v1, this is often the first search of the web-defacement scenario, and one source address stands out straight away. Finding the noisiest talker is a common first step in a hunt.</p>
+
+          <aside class="callout tone-lavender">
+            <span class="callout__icon"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M8 1.5v3M8 11.5v3M1.5 8h3M11.5 8h3M3.4 3.4l2 2M10.6 10.6l2 2M12.6 3.4l-2 2M5.4 10.6l-2 2"/></svg></span>
+            <div><span class="label">Key idea</span><p>stats changes the shape of your data. Before it you have events. After it you have a table, and only the fields you named survive.</p></div>
+          </aside>
+
+          <h2 id="shape"><span class="num">02</span>stats changes the shape</h2>
+
+          <p>This is where most beginner errors come from. After <code>stats count by src_ip</code>, the only fields that exist are <code>src_ip</code> and <code>count</code>. If the next command refers to <code>uri</code> or <code>http_method</code>, it will find nothing, because those fields were left behind with the raw events.</p>
+
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Stage</th><th>Rows</th><th>Fields available</th></tr></thead>
+              <tbody>
+                <tr><td>Base search</td><td>Thousands of events</td><td>Everything in the event: src_ip, uri, http_method, status…</td></tr>
+                <tr><td>| stats count by src_ip</td><td>One per source IP</td><td>src_ip, count</td></tr>
+                <tr><td>| sort - count</td><td>Same rows, reordered</td><td>src_ip, count</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="more-functions"><span class="num">03</span>Asking better questions</h2>
+
+          <p>A count alone doesn't say much. <code>stats</code> can calculate several things in one pass, so let's ask a better question: <em>which sources are touching many different pages?</em> That's what a scanner looks like.</p>
+
+          <pre data-lang="spl"><code><span class="f">index</span>=<span class="s">botsv1</span> <span class="f">sourcetype</span>=<span class="s">stream:http</span> <span class="f">dest_ip</span>=<span class="s">"192.168.250.70"</span>
+<span class="k">| stats</span> count <span class="f">dc</span>(uri) <span class="k">AS</span> unique_uris <span class="f">values</span>(http_method) <span class="k">AS</span> methods <span class="k">by</span> src_ip
+<span class="k">| eval</span> ratio=<span class="f">round</span>(unique_uris / count, 2)
+<span class="k">| sort</span> - unique_uris</code></pre>
+
+          <ul>
+            <li><code>dc(uri)</code> is the <strong>distinct count</strong> of URIs. A normal visitor requests a handful of pages, while a scanner requests hundreds.</li>
+            <li><code>values(http_method)</code> lists every method used, such as GET, POST or OPTIONS. Unusual methods are a clue.</li>
+            <li><code>eval</code> after <code>stats</code> works on the new table. Here <code>ratio</code> is close to 1 when almost every request goes to a different page.</li>
+          </ul>
+
+          <h3 id="cheatsheet">The stats functions I use most</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Function</th><th>Answers the question</th></tr></thead>
+              <tbody>
+                <tr><td>count</td><td>How many events?</td></tr>
+                <tr><td>dc(field)</td><td>How many different values?</td></tr>
+                <tr><td>values(field)</td><td>Which values exactly?</td></tr>
+                <tr><td>earliest(_time), latest(_time)</td><td>When did it start and stop?</td></tr>
+                <tr><td>sum(field), avg(field)</td><td>How much in total, or on average?</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="habits"><span class="num">04</span>Two habits worth building</h2>
+          <ol>
+            <li><strong>Filter early.</strong> Put every filter you can in the base search, before the first pipe. Splunk can use the index to skip events instead of reading and discarding them.</li>
+            <li><strong>Build one pipe at a time.</strong> Run the search after each new command and look at the table. If a result surprises you, you'll know exactly which pipe caused it.</li>
+          </ol>
+
+          <p>In part two we'll look at <code>timechart</code> and <code>bin</code>, and turn this table into a timeline of the attack.</p>
+
+          <hr>
+
+          <h2 id="references">References</h2>
+          <ol class="references">
+            <li>Splunk Docs — <a href="https://docs.splunk.com/Documentation/Splunk/latest/SearchReference/Stats" target="_blank" rel="noopener">Search Reference: stats</a></li>
+            <li>Splunk Docs — <a href="https://docs.splunk.com/Documentation/Splunk/latest/SearchReference/Eval" target="_blank" rel="noopener">Search Reference: eval</a></li>
+            <li>Splunk — <a href="https://github.com/splunk/botsv1" target="_blank" rel="noopener">Boss of the SOC v1 dataset on GitHub</a></li>
+          </ol>
+        </div>
+
+        <!-- ===== Sidebar: table of contents is built from your <h2>/<h3> headings ===== -->
+        <aside class="article-aside" aria-label="Article tools">
+          <nav class="toc panel" aria-label="Table of contents">
+            <div class="toc__head"><span class="label">In this article</span><span data-toc-count></span></div>
+            <ol data-toc></ol>
+            <div class="progress" aria-hidden="true"><span data-progress></span></div>
+          </nav>
+          <div class="share panel">
+            <span class="label">Share</span>
+            <button class="btn btn--ghost" type="button" data-copy-link><span>Copy link</span>
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="1.5"/><path d="M11 5V3.5C11 2.7 10.3 2 9.5 2h-6C2.7 2 2 2.7 2 3.5v6c0 .8.7 1.5 1.5 1.5H5"/></svg></button>
+            <a class="btn btn--ghost" data-share-linkedin href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fcloverlog.io%2Farticles%2Fpipe-by-pipe-01-stats.html" target="_blank" rel="noopener"><span>Share on LinkedIn</span>
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+          </div>
+        </aside>
+      </div>
+    </article>
+
+    <!-- ===== Previous / next — filled automatically from assets/js/articles.js ===== -->
+    <div class="wrap">
+      <nav class="pager" data-pager aria-label="More articles"></nav>
+      <div class="back-home"><a class="btn" href="../index.html#library">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M13 8H3M7 4 3 8l4 4"/></svg>
+        All articles</a></div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap site-footer__inner">
+      <p>© <span data-year>2026</span> Clover · cloverlog.io · Written by hand and hosted on GitHub Pages.</p>
+      <ul data-links></ul>
+    </div>
+  </footer>
+
+  <script src="../assets/js/articles.js"></script>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

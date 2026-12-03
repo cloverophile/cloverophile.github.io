@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clover — Security analyst moving into GRC · cloverlog</title>
+  <meta name="description" content="cloverlog is Clover's personal cybersecurity publication: articles and research notes on GRC, risk, compliance and security operations.">
+  <meta name="author" content="Clover">
+  <link rel="canonical" href="https://cloverlog.io/">
+
+  <!-- Social previews (LinkedIn, Telegram, X…) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="cloverlog">
+  <meta property="og:title" content="Clover — Security analyst moving into GRC">
+  <meta property="og:description" content="Articles and research notes on GRC, risk, compliance and security operations.">
+  <meta property="og:url" content="https://cloverlog.io/">
+  <meta property="og:image" content="https://cloverlog.io/assets/images/og/site.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <meta name="theme-color" content="#F4EEE3">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/jetbrains-mono-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/theme.js"></script>
+</head>
+
+<body data-root="">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ===== Header (same block on every page) ===== -->
+  <header class="site-header">
+    <div class="wrap site-header__inner">
+      <a class="brand" href="index.html" aria-label="cloverlog, home">
+        <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2.5 28 9.25v13.5L16 29.5 4 22.75V9.25z" fill="#D3E6B5" stroke="#1F1C17" stroke-width="1.6" stroke-linejoin="round"/><path d="M16 9.5c2.2-2.6 5.8-.9 4.6 2.2 3.1-1.2 4.8 2.4 2.2 4.3 2.6 1.9.9 5.5-2.2 4.3 1.2 3.1-2.4 4.8-4.6 2.2-2.2 2.6-5.8.9-4.6-2.2-3.1 1.2-4.8-2.4-2.2-4.3-2.6-1.9-.9-5.5 2.2-4.3C10.2 8.6 13.8 6.9 16 9.5z" fill="#FBF7F0" stroke="#1F1C17" stroke-width="1.4" stroke-linejoin="round"/><circle cx="16" cy="16" r="1.8" fill="#1F1C17"/></svg>
+        <span class="brand__name">clover<span>log</span></span>
+      </a>
+
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="#library" aria-current="page">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 3.5h4.5c.8 0 1.5.7 1.5 1.5v8.5c0-.8-.7-1.5-1.5-1.5H2zM14 3.5H9.5C8.7 3.5 8 4.2 8 5v8.5c0-.8.7-1.5 1.5-1.5H14z"/></svg>
+            <span>Articles</span></a></li>
+          <li><a href="#about">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="5.5" r="2.5"/><path d="M3 14c.6-2.6 2.6-4 5-4s4.4 1.4 5 4"/></svg>
+            <span>About</span></a></li>
+          <li><a href="#contact">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="3.5" width="12" height="9" rx="1.5"/><path d="m2.5 4.5 5.5 4 5.5-4"/></svg>
+            <span>Contact</span></a></li>
+        </ul>
+      </nav>
+
+      <div class="header-tools">
+        <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Toggle dark mode">
+          <svg class="icon-moon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M16 12.5A6.5 6.5 0 0 1 7.5 4a6.5 6.5 0 1 0 8.5 8.5z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="3.5"/><path d="M10 1.5v2M10 16.5v2M1.5 10h2M16.5 10h2M4 4l1.4 1.4M14.6 14.6 16 16M16 4l-1.4 1.4M5.4 14.6 4 16"/></svg>
+        </button>
+        <a class="byline" href="#about">
+          <span class="byline__avatar" aria-hidden="true">C</span>
+          <span class="byline__text">written by<strong>@clover</strong></span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ===== Hero ===== -->
+    <section class="wrap hero" aria-labelledby="hero-title">
+      <div class="reveal">
+        <p class="hero__crumb">cloverlog.io <span aria-hidden="true">/</span> <b>whoami</b></p>
+        <h1 id="hero-title">Hi, I'm <span class="mark">Clover.</span></h1>
+        <p class="hero__title">SOC analyst → Governance, Risk &amp; Compliance</p>
+        <p class="hero__intro">I write about security from both sides of the desk: the alerts I triage on shift, and the controls, risks and regulations that decide what we should be watching in the first place.</p>
+        <div class="hero__pills">
+          <span class="pill tone-sage">GRC in progress</span>
+          <span class="pill tone-peach">eCTHP · eCIR</span>
+          <span class="pill tone-lavender">Baku, Azerbaijan</span>
+        </div>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#library">Read the articles
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+          <a class="btn" href="#contact">Get in touch</a>
+        </div>
+      </div>
+
+      <div class="board iso-grid reveal">
+        <div class="board__stats">
+          <div class="stat"><span class="label">Articles</span><strong data-stat="articles">3</strong></div>
+          <div class="stat"><span class="label">Topics</span><strong data-stat="topics">3</strong></div>
+          <div class="stat"><span class="label">Latest</span><strong data-stat="latest">30 Nov 2026</strong></div>
+        </div>
+        <div class="board__art">
+          <svg viewBox="0 0 760 640" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Isometric drawing: a notebook on a desk sends articles, shown as orange dots, to a group of readers"><polygon points="35.4,386.5 377.3,583.9 377.3,567.1 35.4,369.7" fill="#ECE3D3" stroke="#1F1C17" stroke-width="2.2" stroke-linejoin="round"/><polygon points="646.4,428.5 377.3,583.9 377.3,567.1 646.4,411.7" fill="#D9CDB9" stroke="#1F1C17" stroke-width="2.2" stroke-linejoin="round"/><polygon points="304.5,214.3 646.4,411.7 377.3,567.1 35.4,369.7" fill="#FBF7F0" stroke="#1F1C17" stroke-width="2.2" stroke-linejoin="round"/><polygon points="316.2,266.4 372.6,298.9 372.6,177.1 316.2,144.6" fill="#C9DEA6" stroke="#1F1C17" stroke-width="2.2" stroke-linejoin="round"/><polygon points="382.7,293.1 372.6,298.9 372.6,177.1 382.7,171.2" fill="#AFC88A" stroke="#1F1C17" stroke-width="2.2" stroke-linejoin="round"/><polygon points="326.4,138.7 382.7,171.2 372.6,177.1 316.2,144.6" fill="#E4F0D0" stroke="#1F1C17" stroke-width="2.2" stroke-linejoin="round"/><path d="M327.1,180.3 L359.8,199.2 M327.1,197.1 L348.9,209.7" stroke="#1F1C17" stroke-width="2.4" stroke-linecap="round"/><polygon points="387.1,307.3 443.5,339.9 443.5,228.6 387.1,196.0" fill="#F3C99D" stroke="#1F1C17" stroke-width="2.2" stroke-linejoin="round"/><polygon points="453.7,334.0 443.5,339.9 443.5,228.6 453.7,222.7" fill="#E2AD7A" stroke="#1F1C17" stroke-width="2.2" stroke-linejoin="round"/><polygon points="397.3,190.1 453.7,222.7 443.5,228.6 387.1,196.0" fill="#FBE3CB" stroke="#1F1C17" stroke-width="2.2" stroke-linejoin="round"/><path d="M398.0,231.7 L430.8,250.6 M398.0,248.5 L419.8,261.1" stroke="#1F1C17" stroke-width="2.4" stroke-linecap="round"/><polygon points="458.0,348.3 514.4,380.8 514.4,280.0 458.0,247.5" fill="#D9D1F0" stroke="#1F1C17" stroke-width="2.2" stroke-linejoin="round"/><polygon points="524.6,374.9 514.4,380.8 514.4,280.0 524.6,274.1" fill="#BFB4E0" stroke="#1F1C17" stroke-width="2.2" stroke-linejoin="round"/><polygon points="468.2,241.6 524.6,274.1 514.4,280.0 458.0,247.5" fill="#EEEAF8" stroke="#1F1C17" stroke-width="2.2" stroke-linejoin="round"/><path d="M468.9,283.2 L501.7,302.1 M468.9,300.0 L490.8,312.6" stroke="#1F1C17" stroke-width="2.4" stroke-linecap="round"/><polygon points="366.4,455.8 453.7,506.2 453.7,485.2 366.4,434.8" fill="#ECE3D3" stroke="#1F1C17" stroke-width="2.2" stroke-linejoin="round"/><polygon points="526.4,464.2 453.7,506.2 453.7,485.2 526.4,443.2" fill="#D9CDB9" stroke="#1F1C17" stroke-width="2.2" stroke-linejoin="round"/><polygon points="439.1,392.8 526.4,443.2 453.7,485.2 366.4,434.8" fill="#FBF7F0" stroke="#1F1C17" stroke-width="2.2" stroke-linejoin="round"/><polygon points="380.9,434.8 453.7,476.8 453.7,471.8 380.9,429.8" fill="#C7DBEE" stroke="#1F1C17" stroke-width="2.2" stroke-linejoin="round"/><polygon points="511.9,443.2 453.7,476.8 453.7,471.8 511.9,438.2" fill="#A8C3DE" stroke="#1F1C17" stroke-width="2.2" stroke-linejoin="round"/><polygon points="439.1,396.2 511.9,438.2 453.7,471.8 380.9,429.8" fill="#E3EEF8" stroke="#1F1C17" stroke-width="2.2" stroke-linejoin="round"/><polygon points="555.8,114.4 650.0,168.8 650.0,157.6 555.8,103.2" fill="#ECE3D3" stroke="#1F1C17" stroke-width="2.2" stroke-linejoin="round"/><polygon points="744.2,114.4 650.0,168.8 650.0,157.6 744.2,103.2" fill="#D9CDB9" stroke="#1F1C17" stroke-width="2.2" stroke-linejoin="round"/><polygon points="650.0,48.8 744.2,103.2 650.0,157.6 555.8,103.2" fill="#FBF7F0" stroke="#1F1C17" stroke-width="2.2" stroke-linejoin="round"/><g><rect x="643.0" y="51.599999999999994" width="14" height="24" rx="7" fill="#9DBBE0" stroke="#1F1C17" stroke-width="2"/><circle cx="650.0" cy="44.599999999999994" r="6.5" fill="#9DBBE0" stroke="#1F1C17" stroke-width="2"/></g><g><rect x="684.569219381653" y="72.39999999999999" width="14" height="24" rx="7" fill="#F0B47A" stroke="#1F1C17" stroke-width="2"/><circle cx="691.569219381653" cy="65.39999999999999" r="6.5" fill="#F0B47A" stroke="#1F1C17" stroke-width="2"/></g><g><rect x="606.9733432025673" y="75.6" width="14" height="24" rx="7" fill="#F0B47A" stroke="#1F1C17" stroke-width="2"/><circle cx="613.9733432025673" cy="68.6" r="6.5" fill="#F0B47A" stroke="#1F1C17" stroke-width="2"/></g><g><rect x="645.7712812921102" y="97.99999999999999" width="14" height="24" rx="7" fill="#9FC77F" stroke="#1F1C17" stroke-width="2"/><circle cx="652.7712812921102" cy="90.99999999999999" r="6.5" fill="#9FC77F" stroke="#1F1C17" stroke-width="2"/></g><path id="hero-route" d="M504.6,442.4 L589.0,133.6" fill="none" stroke="#1F1C17" stroke-width="2.4"/><circle cx="504.6" cy="442.4" r="7" fill="#E58A3A" stroke="#1F1C17" stroke-width="2"/><circle cx="589.0" cy="133.6" r="7" fill="#E58A3A" stroke="#1F1C17" stroke-width="2"/><circle r="7" fill="#E58A3A" stroke="#1F1C17" stroke-width="2"><animateMotion dur="3.4s" begin="0s" repeatCount="indefinite" calcMode="spline" keyTimes="0;1" keySplines=".45 .05 .55 .95"><mpath href="#hero-route"/></animateMotion></circle><circle r="7" fill="#E58A3A" stroke="#1F1C17" stroke-width="2"><animateMotion dur="3.4s" begin="-1.7s" repeatCount="indefinite" calcMode="spline" keyTimes="0;1" keySplines=".45 .05 .55 .95"><mpath href="#hero-route"/></animateMotion></circle><g><rect x="318.0230669589464" y="467.3" width="83" height="35" rx="17.5" fill="#1F1C17"/><rect x="315.0230669589464" y="464.3" width="83" height="35" rx="17.5" fill="#FBF7F0" stroke="#1F1C17" stroke-width="2.2"/><text x="356.3730669589464" y="487.92" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-weight="700" font-size="17" fill="#1F1C17">notes</text></g><g><rect x="238.56538660821073" y="110.9" width="114" height="35" rx="17.5" fill="#1F1C17"/><rect x="235.56538660821073" y="107.9" width="114" height="35" rx="17.5" fill="#FBF7F0" stroke="#1F1C17" stroke-width="2.2"/><text x="292.7253866082107" y="131.52" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-weight="700" font-size="17" fill="#1F1C17">articles</text></g><g><rect x="611.11" y="180.3" width="104" height="35" rx="17.5" fill="#1F1C17"/><rect x="608.11" y="177.3" width="104" height="35" rx="17.5" fill="#FBF7F0" stroke="#1F1C17" stroke-width="2.2"/><text x="660.0" y="200.92000000000002" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-weight="700" font-size="17" fill="#1F1C17">readers</text></g></svg>
+        </div>
+        <p class="board__legend"><span class="dot" aria-hidden="true"></span> a new article</p>
+        <div class="board__note">
+          <span class="label"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 11V1.5h7L7.5 4 9 6.5H2"/></svg> In this publication</span>
+          Field notes from a security analyst learning to speak the language of risk and controls.
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Featured article (filled from assets/js/articles.js) ===== -->
+    <section class="wrap" aria-labelledby="featured-title">
+      <h2 id="featured-title" class="sr-only">Featured article</h2>
+      <div data-featured>
+        <noscript><p class="empty">Turn on JavaScript to see the featured article, or browse <a href="articles/reading-regulatory-requirements.html">the latest article</a>.</p></noscript>
+      </div>
+    </section>
+
+    <!-- ===== Library: topics + all articles ===== -->
+    <section class="wrap section" id="library" aria-labelledby="library-title">
+      <div class="section-head">
+        <div>
+          <span class="label label--muted">Library</span>
+          <h2 id="library-title">Articles &amp; research notes</h2>
+        </div>
+        <span class="label label--muted" data-cards-count></span>
+      </div>
+
+      <div class="library">
+        <aside class="topics panel" aria-label="Filter by topic">
+          <div class="topics__head"><span class="label">Topics</span><span>filter</span></div>
+          <ul data-topics></ul>
+          <p class="topics__note">Every article is a separate page. Older pieces from Medium are being moved here one by one.</p>
+        </aside>
+
+        <div class="cards" data-cards aria-live="polite">
+          <noscript>
+            <ul>
+              <li><a href="articles/reading-regulatory-requirements.html">How to read a regulator's security requirements</a></li>
+              <li><a href="articles/from-alert-to-risk.html">From alert to risk: GRC language for SOC analysts</a></li>
+              <li><a href="articles/pipe-by-pipe-01-stats.html">Pipe by Pipe #1: thinking in stats</a></li>
+            </ul>
+          </noscript>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== About ===== -->
+    <section class="wrap section about" id="about" aria-labelledby="about-title">
+      <div class="about__text panel">
+        <span class="label label--muted">About</span>
+        <h2 id="about-title">From the alert queue to the risk register</h2>
+        <p>I spent about two years as a <strong>Tier I SOC analyst</strong>, triaging alerts in Cortex XDR, QRadar, FortiSIEM and CrowdStrike. Doing that work taught me that most incidents aren't caused by clever attackers. They happen because a control was missing, or nobody owned it, or nobody measured it.</p>
+        <p>That's why I'm moving into <strong>governance, risk and compliance</strong>, with a focus on the financial sector. I want to keep one foot in the technical work. Here I write about mapping regulations to controls, translating SOC experience into risk language, and the hands-on detection work that keeps GRC honest.</p>
+      </div>
+
+      <div class="about__side">
+        <div class="panel">
+          <span class="label">Currently working on</span>
+          <ul class="checklist">
+            <li class="is-done"><span class="box"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m2.5 6.2 2.3 2.3 4.7-5"/></svg></span><span>eCTHP and eCIR certifications <span class="sr-only">(done)</span></span></li>
+            <li class="is-done"><span class="box"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m2.5 6.2 2.3 2.3 4.7-5"/></svg></span><span>A Splunk SPL command series on Medium <span class="sr-only">(done)</span></span></li>
+            <li><span class="box"></span><span>ISO/IEC 27001 Lead Implementer</span></li>
+            <li><span class="box"></span><span>A series on reading Central Bank infosec requirements</span></li>
+          </ul>
+        </div>
+        <div class="panel">
+          <span class="label">Frameworks &amp; tools</span>
+          <div class="toolbox">
+            <span class="pill pill--flat pill--plain">ISO 27001</span>
+            <span class="pill pill--flat pill--plain">NIST CSF 2.0</span>
+            <span class="pill pill--flat pill--plain">NIST 800-53</span>
+            <span class="pill pill--flat pill--plain">CIS Controls</span>
+            <span class="pill pill--flat pill--plain">PCI DSS</span>
+            <span class="pill pill--flat pill--plain">Splunk SPL</span>
+            <span class="pill pill--flat pill--plain">Cortex XDR</span>
+            <span class="pill pill--flat pill--plain">QRadar</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Contact ===== -->
+    <section class="wrap section" id="contact" aria-labelledby="contact-title">
+      <div class="contact panel iso-grid">
+        <div>
+          <span class="label label--muted">Contact</span>
+          <h2 id="contact-title">Let's talk security.</h2>
+          <p>I'm open to conversations about GRC, security operations, and anything I've written here.</p>
+        </div>
+        <ul class="links" data-links="buttons"></ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Footer (same block on every page) ===== -->
+  <footer class="site-footer">
+    <div class="wrap site-footer__inner">
+      <p>© <span data-year>2026</span> Clover · cloverlog.io · Written by hand and hosted on GitHub Pages.</p>
+      <ul data-links></ul>
+    </div>
+  </footer>
+
+  <script src="assets/js/articles.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
