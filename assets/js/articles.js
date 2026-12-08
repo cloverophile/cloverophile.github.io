@@ -2,11 +2,11 @@
    articles.js — THE ONLY FILE YOU EDIT TO REGISTER CONTENT
    --------------------------------------------------------------------------
    1. SITE    – your name and profile links (used in the header, footer, contact)
-   2. TOPICS  – the categories shown in the homepage sidebar
+   2. TOPICS  – the categories shown as pills on article cards
    3. ARTICLES – one entry per article page in /articles/
 
    Paths are written relative to the site root (no leading slash), e.g.
-   "assets/images/covers/my-article.svg". The scripts fix them up for pages
+   "article-assets/my-article/cover.svg". The scripts fix them up for pages
    that live inside /articles/.
    ========================================================================== */
 
@@ -15,26 +15,26 @@
 /* Links with an empty "url" are hidden automatically, so nothing broken ever
    shows up. Fill them in and they appear everywhere at once. */
 window.SITE = {
-  name: "Clover",
+  name: "Turana Rashidova",
   links: [
-    { label: "LinkedIn", note: "Career & updates",   url: "" },
-    { label: "GitHub",   note: "Labs & notes",       url: "" },
+    { label: "LinkedIn", note: "turana-rashidova",   url: "https://www.linkedin.com/in/turana-rashidova/" },
+    { label: "GitHub",   note: "Notes & research",   url: "" },
     { label: "Medium",   note: "Older articles",     url: "" },
-    { label: "Email",    note: "hello@cloverlog.io", url: "" }  // e.g. "mailto:hello@cloverlog.io"
+    { label: "Email",    note: "turaneresidova1@gmail.com", url: "mailto:turaneresidova1@gmail.com" }
   ]
 };
 
 
 /* 2. TOPICS ---------------------------------------------------------------- */
 /* "id" is what articles reference below. "tone" is the pastel colour:
-   sage, lavender, peach, sky, rose or sand. */
+   sage, lavender, peach, sky, rose or sand. "name" is either one text for both
+   interface languages, or { en: "…", az: "…" }. */
 window.TOPICS = [
-  { id: "grc",           name: "GRC",                  tone: "sage" },
-  { id: "infosec",       name: "Information Security", tone: "sky" },
-  { id: "cybersecurity", name: "Cybersecurity",        tone: "lavender" },
-  { id: "compliance",    name: "Compliance",           tone: "sand" },
-  { id: "risk",          name: "Risk Management",      tone: "peach" },
-  { id: "research",      name: "Research",             tone: "rose" }
+  { id: "cbar",      name: "CBAR",      tone: "sage" },     // Central Bank of Azerbaijan requirements
+  { id: "iso27001",  name: "ISO 27001", tone: "sky" },
+  { id: "nist",      name: "NIST",      tone: "lavender" },
+  { id: "research",  name: { en: "Research",  az: "Tədqiqat" }, tone: "rose" },
+  { id: "technical", name: { en: "Technical", az: "Texniki" },  tone: "peach" }
 ];
 
 
@@ -48,7 +48,7 @@ window.TOPICS = [
      date      "YYYY-MM-DD"
      topic     one of the TOPICS ids above
      tags      optional list of short tags
-     cover     path to the poster image
+     cover     path to the poster image (e.g. "article-assets/<slug>/cover.svg")
      coverAlt  short description of the poster for screen readers
      wide      optional: true = card spans two columns (good for landscape posters)
      featured  optional: true = shown in the big "Featured" slot (newest featured wins)
@@ -56,35 +56,26 @@ window.TOPICS = [
 */
 window.ARTICLES = [
   {
-    slug: "reading-regulatory-requirements",
-    title: "How to read a regulator's security requirements",
-    subtitle: "Turning a dense regulatory text into a control map you can actually audit against.",
-    date: "2026-11-30",
-    topic: "grc",
-    tags: ["Compliance", "Control mapping", "Financial sector"],
-    cover: "assets/images/covers/reading-regulatory-requirements.svg",
-    coverAlt: "A stack of regulation pages connected by a line to a grid of control blocks",
+    slug: "telebden-nezarete-01",
+    title: "Tələbdən nəzarətə #1: Ümumi müddəalar və İTİS",
+    subtitle: "Mərkəzi Bankın informasiya təhlükəsizliyi tələbləri: nədən başlayırıq, nəyi nəzərdə tutur və praktikada necə tətbiq olunur?",
+    date: "2026-12-08",
+    topic: "cbar",
+    tags: ["AMB", "İTİS", "ISO 27001"],
+    cover: "article-assets/telebden-nezarete-01/cover.svg",
+    coverAlt: "İzometrik illüstrasiya: tələb sənədlərindən nöqtəli xətt nəzarət bloklarına uzanır",
     featured: true,
-    keyIdea: "A requirement is not a control. Your job is to break each obligation into testable statements, then map every statement to a control that produces evidence."
+    keyIdea: "Tələb “nə” sualına cavab verir, “necə” isə icraçıya qalır. İTİS bir dəfəlik layihə deyil: Siyasət rəhbərlik tərəfindən təsdiqlənir, Məsul Şəxs tərəfindən icra olunur və müntəzəm yenidən baxılır."
   },
-  {
-    slug: "from-alert-to-risk",
-    title: "From alert to risk: GRC language for SOC analysts",
-    subtitle: "What you already do on shift maps onto risk, control and residual risk. You just need the vocabulary.",
-    date: "2026-11-12",
-    topic: "risk",
-    tags: ["Career", "SOC", "Risk assessment"],
-    cover: "assets/images/covers/from-alert-to-risk.svg",
-    coverAlt: "Three rising blocks labelled event, alert and risk"
-  },
-  {
-    slug: "pipe-by-pipe-01-stats",
-    title: "Pipe by Pipe #1: thinking in stats",
-    subtitle: "Reading Splunk SPL left to right, one pipe at a time, using the Boss of the SOC dataset.",
-    date: "2026-10-20",
-    topic: "cybersecurity",
-    tags: ["Splunk", "SPL", "Threat hunting"],
-    cover: "assets/images/covers/pipe-by-pipe-01-stats.svg",
-    coverAlt: "A large slab of events narrowing through pipes into a small results table"
-  }
+  // Example entry (copy, fill in, and remove the slashes):
+  // {
+  //   slug: "iso-27001-annex-a-explained",
+  //   title: "ISO 27001 Annex A, explained",
+  //   subtitle: "What the 93 controls are, and how they're grouped.",
+  //   date: "2026-12-15",
+  //   topic: "iso27001",
+  //   tags: ["ISO 27001", "Controls"],
+  //   cover: "article-assets/iso-27001-annex-a-explained/cover.svg",
+  //   coverAlt: "Short description of the poster"
+  // }
 ];

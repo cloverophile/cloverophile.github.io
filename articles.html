@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Articles — Turana Rashidova · cloverophile</title>
+  <meta name="description" content="All articles and research notes by Turana Rashidova on information security, governance, risk and compliance.">
+  <meta name="author" content="Turana Rashidova">
+  <link rel="canonical" href="https://cloverophile.github.io/articles.html">
+
+  <!-- Social previews (LinkedIn, Telegram, X…) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="cloverophile">
+  <meta property="og:title" content="Articles — Turana Rashidova">
+  <meta property="og:description" content="Articles and research notes on information security, from governance and risk to the technical details.">
+  <meta property="og:url" content="https://cloverophile.github.io/articles.html">
+  <meta property="og:image" content="https://cloverophile.github.io/assets/images/og/site.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <meta name="theme-color" content="#F1F5E4">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/jetbrains-mono-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/theme.js"></script>
+  <script src="assets/js/i18n.js"></script>
+</head>
+
+<body data-root="">
+  <a class="skip-link" href="#main" data-i18n="skip.content">Skip to content</a>
+
+  <!-- ===== Header (same block on every page) ===== -->
+  <header class="site-header">
+    <div class="wrap site-header__inner">
+      <a class="brand" href="index.html" aria-label="cloverophile, home">
+        <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2.5 28 9.25v13.5L16 29.5 4 22.75V9.25z" fill="#D3E6B5" stroke="#1F1C17" stroke-width="1.6" stroke-linejoin="round"/><path d="M16 9.5c2.2-2.6 5.8-.9 4.6 2.2 3.1-1.2 4.8 2.4 2.2 4.3 2.6 1.9.9 5.5-2.2 4.3 1.2 3.1-2.4 4.8-4.6 2.2-2.2 2.6-5.8.9-4.6-2.2-3.1 1.2-4.8-2.4-2.2-4.3-2.6-1.9-.9-5.5 2.2-4.3C10.2 8.6 13.8 6.9 16 9.5z" fill="#FBF7F0" stroke="#1F1C17" stroke-width="1.4" stroke-linejoin="round"/><circle cx="16" cy="16" r="1.8" fill="#1F1C17"/></svg>
+        <span class="brand__name">clover<span>ophile</span></span>
+      </a>
+
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="articles.html" aria-current="page">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 3.5h4.5c.8 0 1.5.7 1.5 1.5v8.5c0-.8-.7-1.5-1.5-1.5H2zM14 3.5H9.5C8.7 3.5 8 4.2 8 5v8.5c0-.8.7-1.5 1.5-1.5H14z"/></svg>
+            <span data-i18n="nav.articles">Articles</span></a></li>
+          <li><a href="index.html#contact">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="3.5" width="12" height="9" rx="1.5"/><path d="m2.5 4.5 5.5 4 5.5-4"/></svg>
+            <span data-i18n="nav.contact">Contact</span></a></li>
+        </ul>
+      </nav>
+
+      <div class="header-tools">
+        <button class="icon-btn lang-toggle" type="button" data-lang-toggle aria-label="Azərbaycan dilinə keç">
+          <span data-l="en">EN</span><span data-l="az">AZ</span>
+        </button>
+        <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Toggle dark mode" data-i18n-attr="aria-label:ui.theme">
+          <svg class="icon-moon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M16 12.5A6.5 6.5 0 0 1 7.5 4a6.5 6.5 0 1 0 8.5 8.5z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="3.5"/><path d="M10 1.5v2M10 16.5v2M1.5 10h2M16.5 10h2M4 4l1.4 1.4M14.6 14.6 16 16M16 4l-1.4 1.4M5.4 14.6 4 16"/></svg>
+        </button>
+        <a class="byline" href="index.html#contact">
+          <span class="byline__avatar" aria-hidden="true">T</span>
+          <span class="byline__text"><span data-i18n="ui.writtenBy">written by</span><strong>Turana Rashidova</strong></span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ===== All articles (cards are built from assets/js/articles.js, newest first) ===== -->
+    <section class="wrap section" id="library" aria-labelledby="library-title">
+      <div class="section-head">
+        <div>
+          <span class="label label--muted" data-i18n="library.label">Library</span>
+          <h1 id="library-title" data-i18n="library.title">Articles &amp; research notes</h1>
+        </div>
+        <span class="label label--muted" data-cards-count></span>
+      </div>
+      <p class="page-intro" data-i18n="library.pageIntro">Every article and research note, newest first. Pick one and start reading.</p>
+
+      <div class="cards" data-cards aria-live="polite"></div>
+    </section>
+  </main>
+
+  <!-- ===== Footer (same block on every page) ===== -->
+  <footer class="site-footer">
+    <div class="wrap site-footer__inner">
+      <p>© <span data-year>2026</span> Turana Rashidova · <span data-i18n="footer.rights">All rights reserved</span></p>
+      <ul data-links></ul>
+    </div>
+  </footer>
+
+  <script src="assets/js/articles.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

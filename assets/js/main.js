@@ -2,8 +2,11 @@
    main.js — small enhancements on top of plain HTML.
    Every page works without it; this file only:
      A. fills in your profile links (from SITE in articles.js)
-     B. builds the homepage: featured article, topic list, article cards
+     B. builds the homepage (featured article, latest cards) and the articles page
      C. on article pages: reading time, table of contents, previous / next
+     M. quiet motion: the typed hero name and sections fading in on scroll
+   Interface texts come from i18n.js (English / Azerbaijani); everything built
+   here is rebuilt when the visitor switches language.
    No libraries. Each part only runs if its element exists on the page.
    ========================================================================== */
 (function () {
@@ -14,6 +17,13 @@
   var ARTICLES = (window.ARTICLES || []).slice().sort(function (a, b) {
     return a.date < b.date ? 1 : a.date > b.date ? -1 : 0;   // newest first
   });
+
+  // Fallback if i18n.js is missing: English text, simple dates.
+  var I = window.I18N || {
+    lang: "en", t: function (k) { return k; }, date: function (d) { return d; },
+    apply: function () {}, onChange: function () {}
+  };
+  var t = function (key, vars) { return I.t(key, vars); };
 
   // Pages inside /articles/ set <body data-root="../"> so shared paths still work.
   var ROOT = document.body.getAttribute("data-root") || "";
@@ -35,37 +45,42 @@
     return { id: id, name: id, tone: "sand" };
   }
 
-  // "2026-11-30" -> "30 Nov 2026" (parsed as a local date, so no timezone shift)
-  function formatDate(iso) {
-    var p = iso.split("-");
-    var d = new Date(+p[0], +p[1] - 1, +p[2]);
-    return d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+  // A topic name is either "Text" or { en: "Text", az: "Mətn" }.
+  function topicName(tp) {
+    return typeof tp.name === "object" ? (tp.name[I.lang] || tp.name.en) : tp.name;
   }
 
   function articleUrl(a) { return ROOT + "articles/" + a.slug + ".html"; }
 
   var ICON_ARROW = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>';
   var ICON_SPARK = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M8 1.5v3M8 11.5v3M1.5 8h3M11.5 8h3M3.4 3.4l2 2M10.6 10.6l2 2M12.6 3.4l-2 2M5.4 10.6l-2 2"/></svg>';
-  var ICON_FOLDER = '<svg class="folder" viewBox="0 0 18 15" aria-hidden="true"><path d="M1 2.5c0-.8.6-1.5 1.5-1.5h4l1.6 1.8h7.4c.8 0 1.5.7 1.5 1.5v8.2c0 .8-.7 1.5-1.5 1.5h-13C1.6 14 1 13.3 1 12.5z"/></svg>';
+  
+
+  // Translate the static HTML first, so the hero name is typed in the right language.
+  I.apply(document);
 
 
   /* ---------- A. profile links ---------- */
   // <ul data-links="buttons"> -> large buttons (contact section)
   // <ul data-links>           -> plain text links (footer)
-  document.querySelectorAll("[data-links]").forEach(function (list) {
-    var asButtons = list.getAttribute("data-links") === "buttons";
-    var html = SITE.links.filter(function (l) { return l.url; }).map(function (l) {
-      var external = /^https?:/.test(l.url);
-      var attrs = external ? ' target="_blank" rel="noopener me"' : "";
-      if (asButtons) {
-        return '<li><a class="btn" href="' + esc(l.url) + '"' + attrs + '><span>' + esc(l.label) +
-               ' <small>' + esc(l.note || "") + '</small></span>' + ICON_ARROW + '</a></li>';
-      }
-      return '<li><a href="' + esc(l.url) + '"' + attrs + '>' + esc(l.label) + '</a></li>';
-    }).join("");
-    if (html) list.innerHTML = html;
-    else list.hidden = true;
-  });
+  function renderLinks() {
+    document.querySelectorAll("[data-links]").forEach(function (list) {
+      var asButtons = list.getAttribute("data-links") === "buttons";
+      var html = SITE.links.filter(function (l) { return l.url; }).map(function (l) {
+        var external = /^https?:/.test(l.url);
+        var attrs = external ? ' target="_blank" rel="noopener me"' : "";
+        var label = t("link." + l.label);
+        if (label === "link." + l.label) label = l.label;
+        if (asButtons) {
+          return '<li><a class="btn" href="' + esc(l.url) + '"' + attrs + '><span>' + esc(label) +
+                 ' <small>' + esc(l.note || "") + '</small></span>' + ICON_ARROW + '</a></li>';
+        }
+        return '<li><a href="' + esc(l.url) + '"' + attrs + '>' + esc(label) + '</a></li>';
+      }).join("");
+      if (html) list.innerHTML = html;
+      else list.hidden = true;
+    });
+  }
 
   document.querySelectorAll("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
 
@@ -73,88 +88,60 @@
   /* ---------- B. homepage ---------- */
 
   // B1. Numbers in the hero board
-  var statArticles = $("[data-stat='articles']");
-  if (statArticles) {
+  function renderStats() {
+    var statArticles = $("[data-stat='articles']");
+    if (!statArticles) return;
     statArticles.textContent = ARTICLES.length;
-    var used = {};
-    ARTICLES.forEach(function (a) { used[a.topic] = true; });
-    $("[data-stat='topics']").textContent = Object.keys(used).length;
-    if (ARTICLES[0]) $("[data-stat='latest']").textContent = formatDate(ARTICLES[0].date);
+    $("[data-stat='topics']").textContent = TOPICS.length;
+    $("[data-stat='latest']").textContent = ARTICLES[0] ? I.date(ARTICLES[0].date) : "—";
   }
 
   // B2. Featured article (newest one marked featured: true, otherwise the newest)
-  var featuredSlot = $("[data-featured]");
-  if (featuredSlot && ARTICLES.length) {
+  function renderFeatured() {
+    var slot = $("[data-featured]");
+    if (!slot || !ARTICLES.length) return;
     var f = ARTICLES.filter(function (a) { return a.featured; })[0] || ARTICLES[0];
     var ft = topicById(f.topic);
-    featuredSlot.innerHTML =
+    slot.innerHTML =
       '<article class="featured panel">' +
         '<a class="featured__cover" href="' + articleUrl(f) + '" tabindex="-1" aria-hidden="true">' +
           '<img src="' + ROOT + esc(f.cover) + '" alt="" width="1600" height="1000" loading="eager"></a>' +
         '<div class="featured__body">' +
-          '<div class="featured__top"><span class="label">Featured · ' + formatDate(f.date) + '</span>' +
-          '<span class="pill pill--flat tone-' + ft.tone + '">' + esc(ft.name) + '</span></div>' +
+          '<div class="featured__top"><span class="label">' + esc(t("featured.label")) + ' · ' + I.date(f.date) + '</span>' +
+          '<span class="pill pill--flat tone-' + ft.tone + '">' + esc(topicName(ft)) + '</span></div>' +
           '<h3><a href="' + articleUrl(f) + '">' + esc(f.title) + '</a></h3>' +
           '<p class="featured__subtitle">' + esc(f.subtitle) + '</p>' +
           (f.keyIdea ? '<div class="callout tone-lavender"><span class="callout__icon">' + ICON_SPARK + '</span>' +
-            '<div><span class="label">Key idea</span><p>' + esc(f.keyIdea) + '</p></div></div>' : '') +
-          '<a class="btn btn--primary" href="' + articleUrl(f) + '">Read the article ' + ICON_ARROW + '</a>' +
+            '<div><span class="label">' + esc(t("featured.keyIdea")) + '</span><p>' + esc(f.keyIdea) + '</p></div></div>' : '') +
+          '<a class="btn btn--primary" href="' + articleUrl(f) + '">' + esc(t("featured.read")) + ' ' + ICON_ARROW + '</a>' +
         '</div>' +
       '</article>';
   }
 
-  // B3. Topic list + article cards, with filtering
+  // B3. Article cards, newest first.
+  //     <div data-cards data-limit="3"> on the homepage shows only the latest few;
+  //     without data-limit (articles.html) every article is listed.
   var cardsEl = $("[data-cards]");
-  var topicsEl = $("[data-topics]");
-  if (cardsEl && topicsEl) {
-    var params = new URLSearchParams(location.search);
-    var active = params.get("topic") || "all";
 
-    var counts = {};
-    ARTICLES.forEach(function (a) { counts[a.topic] = (counts[a.topic] || 0) + 1; });
+  function renderCards() {
+    if (!cardsEl) return;
+    var limit = parseInt(cardsEl.getAttribute("data-limit"), 10);
+    var list = limit > 0 ? ARTICLES.slice(0, limit) : ARTICLES;
+    cardsEl.innerHTML = list.length ? list.map(function (a) {
+      var tp = topicById(a.topic);
+      return '<article class="card panel' + (a.wide ? ' card--wide' : '') + '">' +
+        '<div class="card__cover"><img src="' + ROOT + esc(a.cover) + '" alt="' + esc(a.coverAlt || "") + '" width="1600" height="800" loading="lazy"></div>' +
+        '<div class="card__body">' +
+          '<div class="card__meta"><span class="pill pill--flat tone-' + tp.tone + '">' + esc(topicName(tp)) + '</span>' +
+          '<time datetime="' + esc(a.date) + '">' + I.date(a.date) + '</time></div>' +
+          '<h3><a href="' + articleUrl(a) + '">' + esc(a.title) + '</a></h3>' +
+          '<p>' + esc(a.subtitle) + '</p>' +
+          '<span class="card__more" aria-hidden="true">' + esc(t("library.read")) + ' ' + ICON_ARROW + '</span>' +
+        '</div></article>';
+    }).join("") : '<p class="empty">' + esc(t("library.empty")) + '</p>';
 
-    // Sidebar buttons
-    var topicItems = [{ id: "all", name: "All articles", tone: "sage" }].concat(TOPICS);
-    topicsEl.innerHTML = topicItems.map(function (t) {
-      var n = t.id === "all" ? ARTICLES.length : (counts[t.id] || 0);
-      return '<li><button type="button" class="topic-btn tone-' + t.tone + '" data-topic="' + esc(t.id) + '"' +
-             (n ? '' : ' disabled') + ' aria-pressed="false">' + ICON_FOLDER +
-             '<span>' + esc(t.name) + '</span><small>' + n + '</small></button></li>';
-    }).join("");
-
-    function renderCards() {
-      var list = active === "all" ? ARTICLES : ARTICLES.filter(function (a) { return a.topic === active; });
-      cardsEl.innerHTML = list.length ? list.map(function (a) {
-        var t = topicById(a.topic);
-        return '<article class="card panel' + (a.wide ? ' card--wide' : '') + '">' +
-          '<div class="card__cover"><img src="' + ROOT + esc(a.cover) + '" alt="' + esc(a.coverAlt || "") + '" width="1600" height="800" loading="lazy"></div>' +
-          '<div class="card__body">' +
-            '<div class="card__meta"><span class="pill pill--flat tone-' + t.tone + '">' + esc(t.name) + '</span>' +
-            '<time datetime="' + esc(a.date) + '">' + formatDate(a.date) + '</time></div>' +
-            '<h3><a href="' + articleUrl(a) + '">' + esc(a.title) + '</a></h3>' +
-            '<p>' + esc(a.subtitle) + '</p>' +
-            '<span class="card__more" aria-hidden="true">Read ' + ICON_ARROW + '</span>' +
-          '</div></article>';
-      }).join("") : '<p class="empty">No articles in this topic yet.</p>';
-
-      topicsEl.querySelectorAll(".topic-btn").forEach(function (b) {
-        b.setAttribute("aria-pressed", String(b.getAttribute("data-topic") === active));
-      });
-      var count = $("[data-cards-count]");
-      if (count) count.textContent = list.length + (list.length === 1 ? " article" : " articles");
-    }
-
-    topicsEl.addEventListener("click", function (e) {
-      var btn = e.target.closest(".topic-btn");
-      if (!btn || btn.disabled) return;
-      active = btn.getAttribute("data-topic");
-      // keep the filter in the address bar so it can be shared / bookmarked
-      var url = active === "all" ? location.pathname : location.pathname + "?topic=" + encodeURIComponent(active);
-      history.replaceState(null, "", url + "#library");
-      renderCards();
-    });
-
-    renderCards();
+    var count = $("[data-cards-count]");
+    if (count) count.textContent = t(ARTICLES.length === 1 ? "library.count1" : "library.countN", { n: ARTICLES.length });
   }
 
 
@@ -165,9 +152,10 @@
 
   // C1. Reading time (≈ 220 words per minute)
   var rt = $("[data-reading-time]");
-  if (prose && rt) {
-    var words = prose.textContent.trim().split(/\s+/).length;
-    rt.querySelector("span").textContent = Math.max(1, Math.round(words / 220)) + " min read";
+  var minutes = prose ? Math.max(1, Math.round(prose.textContent.trim().split(/\s+/).length / 220)) : 0;
+  function renderReadingTime() {
+    if (!prose || !rt) return;
+    rt.querySelector("span").textContent = t("article.minRead", { n: minutes });
     rt.hidden = false;
   }
 
@@ -188,8 +176,6 @@
                 '<span>' + esc(text.textContent.trim()) + '</span></a></li>';
       });
       tocEl.innerHTML = html;
-      var count = $("[data-toc-count]");
-      if (count) count.textContent = prose.querySelectorAll("h2").length + " sections";
 
       // Highlight the section currently being read
       var links = tocEl.querySelectorAll("a");
@@ -205,6 +191,10 @@
         heads.forEach(function (h) { io.observe(h); });
       }
     }
+  }
+  function renderTocCount() {
+    var count = $("[data-toc-count]");
+    if (prose && count) count.textContent = t("article.sections", { n: prose.querySelectorAll("h2").length });
   }
 
   // C3. Reading progress bar
@@ -222,39 +212,99 @@
 
   // C4. Previous / next (by date). "Previous" = older, "Next" = newer.
   var pager = $("[data-pager]");
-  if (pager && slug) {
+  function renderPager() {
+    if (!pager || !slug) return;
     var i = -1;
     ARTICLES.forEach(function (a, n) { if (a.slug === slug) i = n; });
-    if (i !== -1) {
-      var older = ARTICLES[i + 1], newer = ARTICLES[i - 1];
-      var cell = function (a, kind) {
-        if (!a) return '<span class="pager__placeholder"></span>';
-        return '<a class="panel pager__' + kind + '" href="' + a.slug + '.html">' +
-               '<span class="label">' + (kind === "prev" ? "← Previous" : "Next →") + '</span>' +
-               '<strong>' + esc(a.title) + '</strong></a>';
-      };
-      pager.innerHTML = cell(older, "prev") + cell(newer, "next");
-      if (!older && !newer) pager.hidden = true;
-    } else {
-      pager.hidden = true; // article not registered in articles.js yet
-    }
+    if (i === -1) { pager.hidden = true; return; }   // article not registered in articles.js yet
+    var older = ARTICLES[i + 1], newer = ARTICLES[i - 1];
+    var cell = function (a, kind) {
+      if (!a) return '<span class="pager__placeholder"></span>';
+      return '<a class="panel pager__' + kind + '" href="' + a.slug + '.html">' +
+             '<span class="label">' + esc(t(kind === "prev" ? "article.prev" : "article.next")) + '</span>' +
+             '<strong>' + esc(a.title) + '</strong></a>';
+    };
+    pager.innerHTML = cell(older, "prev") + cell(newer, "next");
+    if (!older && !newer) pager.hidden = true;
   }
 
-  // C5. Copy-link button
-  var copyBtn = $("[data-copy-link]");
-  if (copyBtn && navigator.clipboard) {
-    copyBtn.addEventListener("click", function () {
-      navigator.clipboard.writeText(location.href).then(function () {
-        var label = copyBtn.querySelector("span");
-        var old = label.textContent;
-        label.textContent = "Link copied";
-        setTimeout(function () { label.textContent = old; }, 1800);
+
+  /* ---------- build everything, and again when the language changes ---------- */
+
+  function renderAll() {
+    renderLinks();
+    renderStats();
+    renderFeatured();
+    renderCards();
+    renderReadingTime();
+    renderTocCount();
+    renderPager();
+  }
+  renderAll();
+  I.onChange(renderAll);
+
+
+  /* ---------- M. Motion (skipped when the visitor prefers reduced motion) ---------- */
+
+  var calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // M1. Type the hero name in, letter by letter, when the page opens.
+  //     Every letter is already in place (just invisible), so nothing shifts.
+  var typeEl = $("[data-type]");
+  if (typeEl && !calm) {
+    var chars = [];
+    (function split(node) {
+      Array.prototype.slice.call(node.childNodes).forEach(function (child) {
+        if (child.nodeType === 3) {
+          var frag = document.createDocumentFragment();
+          child.textContent.split("").forEach(function (c) {
+            var s = document.createElement("span");
+            s.className = "ch"; s.setAttribute("aria-hidden", "true"); s.textContent = c;
+            frag.appendChild(s); chars.push(s);
+          });
+          node.replaceChild(frag, child);
+        } else if (child.nodeType === 1) {
+          split(child);
+        }
       });
-    });
-  } else if (copyBtn) {
-    copyBtn.hidden = true;
+    })(typeEl);
+
+    var caret = document.createElement("span");
+    caret.className = "caret"; caret.setAttribute("aria-hidden", "true");
+    typeEl.classList.add("typing", "is-typed");
+
+    var n = 0;
+    var step = function () {
+      if (!typeEl.classList.contains("typing")) { caret.remove(); return; }   // language switched mid-typing
+      var c = chars[n++];
+      c.classList.add("on");
+      c.parentNode.insertBefore(caret, c.nextSibling);
+      if (n < chars.length) setTimeout(step, c.textContent === " " ? 120 : 65);
+      else {
+        typeEl.classList.remove("typing");                           // sweeps in the highlight
+        setTimeout(function () { caret.remove(); }, 2400);
+      }
+    };
+    setTimeout(step, 450);
+    I.onChange(function () { typeEl.classList.remove("typing"); });
+  } else if (typeEl) {
+    typeEl.classList.add("is-typed");
   }
 
-  var shareLi = $("[data-share-linkedin]");
-  if (shareLi) shareLi.href = "https://www.linkedin.com/sharing/share-offsite/?url=" + encodeURIComponent(location.href);
+  // M2. Sections fade up once as they scroll into view.
+  if (!calm && "IntersectionObserver" in window) {
+    var targets = document.querySelectorAll("#library, .creds .panel, .contact");
+    var seen = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        e.target.classList.add("is-in");
+        seen.unobserve(e.target);
+      });
+    }, { rootMargin: "0px 0px -10% 0px" });
+    targets.forEach(function (el) {
+      el.classList.add("sr");
+      el.querySelectorAll(".certs li, .toolbox .pill").forEach(function (item, i) { item.style.setProperty("--n", i); });
+      seen.observe(el);
+    });
+  }
 })();

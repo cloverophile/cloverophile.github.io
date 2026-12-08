@@ -1,5 +1,5 @@
 /* ==========================================================================
-   cloverlog — main stylesheet
+   cloverophile — main stylesheet
    One file, no build step. Sections:
      1. Fonts
      2. Design tokens (colours, type, spacing) + dark theme
@@ -63,10 +63,10 @@
 
 :root {
   /* Paper & ink */
-  --paper:      #F4EEE3;   /* page background */
-  --panel:      #FAF6EE;   /* raised surfaces */
-  --line:       #E2D8C6;   /* soft borders */
-  --grid:       #E6DDCD;   /* isometric grid lines */
+  --paper:      #F1F5E4;   /* page background: very light cream-green */
+  --panel:      #F9FBF1;   /* raised surfaces */
+  --line:       #DCE3C9;   /* soft borders */
+  --grid:       #E1E8CF;   /* isometric grid lines */
   --ink:        #1F1C17;   /* text + strong outlines */
   --ink-2:      #5A5347;   /* secondary text */
   --ink-3:      #8C8374;   /* labels, captions */
@@ -317,7 +317,10 @@ kbd {
   margin-bottom: 24px;
 }
 .section-head h2 { font-size: clamp(22px, 2.4vw, 28px); }
+.section-head h1 { font-size: clamp(28px, 3.6vw, 40px); letter-spacing: -0.035em; }
 .section-head .label { display: block; margin-bottom: 10px; }
+.section-head__aside { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; justify-content: flex-end; }
+.page-intro { max-width: 62ch; margin: -8px 0 28px; font-family: var(--font-serif); font-size: 17px; line-height: 1.6; color: var(--ink-2); }
 
 
 /* 5. HEADER + FOOTER --------------------------------------------------------- */
@@ -382,6 +385,12 @@ kbd {
 }
 
 /* Theme toggle shows the icon of the theme you'll switch TO */
+/* Language switch: EN | AZ, the active one is highlighted */
+.lang-toggle { display: inline-flex; align-items: center; gap: 2px; width: auto; padding: 0 6px; font: 700 11.5px/1 var(--font-mono); letter-spacing: .04em; }
+.lang-toggle span { padding: 6px 6px; border-radius: 6px; color: var(--ink-3); }
+:root[data-ui-lang="en"] .lang-toggle [data-l="en"],
+:root[data-ui-lang="az"] .lang-toggle [data-l="az"] { background: var(--sage); color: var(--on-accent); }
+
 .theme-toggle .icon-sun { display: none; }
 :root[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
 :root[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
@@ -479,45 +488,7 @@ kbd {
 .featured__meta { display: flex; flex-wrap: wrap; gap: 10px; }
 .featured__body .btn { margin-top: auto; }
 
-/* --- Library: topics sidebar + card grid ----------------------------------- */
-.library {
-  display: grid;
-  grid-template-columns: 260px minmax(0, 1fr);
-  gap: 28px;
-  align-items: start;
-}
-.topics { position: sticky; top: 92px; padding: 18px 14px; }
-.topics__head { display: flex; justify-content: space-between; align-items: center; padding: 0 6px 12px; }
-.topics__head span { font-size: 12px; color: var(--ink-3); }
-.topics ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
-.topic-btn {
-  width: 100%;
-  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 10px;
-  padding: 8px 8px;
-  font: 500 13.5px/1.3 var(--font-mono);
-  color: var(--ink);
-  text-align: left;
-  background: transparent;
-  border: var(--stroke) solid transparent;
-  border-radius: var(--radius-s);
-  cursor: pointer;
-  transition: background-color .15s ease;
-}
-.topic-btn:hover { background: color-mix(in srgb, var(--ink) 5%, transparent); }
-.topic-btn[aria-pressed="true"] {
-  background: var(--tone, var(--sage)); color: var(--on-accent);
-  border-color: var(--ink);
-  box-shadow: var(--lift) var(--lift) 0 var(--shadow);
-}
-.topic-btn small { font-size: 12px; color: var(--ink-3); font-weight: 400; }
-.topic-btn[aria-pressed="true"] small { color: inherit; opacity: .7; }
-.topic-btn:disabled { opacity: .45; cursor: default; }
-.topic-btn:disabled:hover { background: transparent; }
-.folder { width: 18px; height: 15px; flex: none; }
-.folder path { fill: var(--tone, var(--sand)); stroke: #1F1C17; stroke-width: 1.3; stroke-linejoin: round; }
-
-.topics__note { margin: 14px 6px 0; padding-top: 14px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--ink-3); line-height: 1.55; }
-
+/* --- Library: card grid ------------------------------------------------- */
 .cards {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
@@ -550,37 +521,28 @@ kbd {
 .card--wide .card__cover { aspect-ratio: 16 / 8; }
 
 .empty {
+  grid-column: 1 / -1;
   padding: 40px 24px; text-align: center;
   border: 1px dashed var(--line); border-radius: var(--radius-l);
   color: var(--ink-3); font-size: 13.5px;
 }
 
-/* --- About ------------------------------------------------------------- */
-.about {
-  display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
-  gap: 28px;
-}
-.about__text { padding: clamp(22px, 3vw, 36px); }
-.about__text .label { display: block; margin-bottom: 14px; }
-.about__text h2 { font-size: clamp(22px, 2.4vw, 28px); margin-bottom: 18px; }
-.about__text p { font-family: var(--font-serif); font-size: 18px; line-height: 1.65; color: var(--ink-2); }
-.about__text p + p { margin-top: 14px; }
-.about__text strong { color: var(--ink); font-weight: 600; }
-.about__side { display: grid; gap: 28px; align-content: start; }
-.about__side .panel { padding: 20px 22px; }
-.about__side .label { display: block; margin-bottom: 14px; }
+/* --- Certifications + frameworks ------------------------------------- */
+.creds { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+.creds .panel { padding: 20px 22px; }
+.creds .label { display: block; margin-bottom: 14px; }
 
-.checklist { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
-.checklist li { display: grid; grid-template-columns: 18px 1fr; gap: 12px; font-size: 13.5px; line-height: 1.45; color: var(--ink-2); }
-.checklist .box {
-  width: 18px; height: 18px; margin-top: 1px;
-  border: var(--stroke) solid var(--ink-3); border-radius: 4px;
-  display: grid; place-items: center;
+.certs { list-style: none; margin: 0; padding: 0; display: grid; }
+.certs li {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
+  padding: 11px 0; border-top: 1px dashed var(--line);
+  font-size: 13.5px; line-height: 1.45;
 }
-.checklist .is-done .box { background: #5E9B3C; border-color: #3D6B22; color: #fff; }
-.checklist .is-done { color: var(--ink); }
-.checklist .box svg { width: 12px; height: 12px; }
+.certs li:first-child { border-top: 0; padding-top: 0; }
+.certs__name { color: var(--ink); font-weight: 500; }
+.certs__name small { display: block; margin-top: 2px; color: var(--ink-2); font-size: 12px; font-weight: 400; }
+.certs__date { flex: none; color: var(--ink-3); font-size: 12px; }
+.certs__empty { color: var(--ink-3); }
 
 .toolbox { display: flex; flex-wrap: wrap; gap: 8px; }
 
@@ -667,8 +629,6 @@ kbd {
 .progress { height: 6px; border: 1px solid var(--ink); border-radius: 99px; overflow: hidden; margin-top: 14px; background: var(--paper); }
 .progress span { display: block; height: 100%; width: 0; background: var(--sage); border-right: 1px solid var(--ink); transition: width .1s linear; }
 
-.share { padding: 16px 20px; display: grid; gap: 10px; }
-.share .btn { width: 100%; font-size: 13px; padding: 9px 12px; }
 
 /* Previous / next */
 .pager { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 64px; }
@@ -709,11 +669,26 @@ kbd {
 .prose a:hover { text-decoration-color: var(--ink); background: color-mix(in srgb, var(--sage) 55%, transparent); }
 
 .prose strong { font-weight: 600; }
+.prose em { font-style: italic; }
+/* Highlighter: wrap a key sentence in <mark> */
+.prose mark {
+  color: inherit;
+  background: linear-gradient(transparent 12%, color-mix(in srgb, var(--sage) 85%, transparent) 12%, color-mix(in srgb, var(--sage) 85%, transparent) 92%, transparent 92%);
+  padding: 0 .12em;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+:root[data-theme="dark"] .prose mark { background: linear-gradient(transparent 12%, var(--mark) 12%, var(--mark) 92%, transparent 92%); }
+/* Article quoting a regulation: <blockquote class="provision"> */
+.prose blockquote.provision { font-style: normal; font-size: 18px; border-left-color: var(--sage); border-left-width: 4px; background: color-mix(in srgb, var(--sage) 18%, transparent); padding: 14px 18px 14px 20px; border-radius: 0 var(--radius-m) var(--radius-m) 0; }
+.prose blockquote.provision cite { margin-top: 10px; }
 
 .prose ul, .prose ol { padding-left: 1.3em; }
 .prose li + li { margin-top: .4em; }
 .prose li::marker { color: var(--ink-3); font-family: var(--font-mono); font-size: .85em; }
 .prose ul { list-style: square; }
+/* Long, short-item list shown in two columns on wide screens: <ul class="list-columns"> */
+.prose .list-columns { columns: 2 260px; column-gap: 40px; }
+.prose .list-columns li { break-inside: avoid; margin: 0 0 .4em; }
 
 .prose blockquote {
   margin-inline: 0;
@@ -780,6 +755,11 @@ kbd {
 }
 .prose figcaption { margin-top: 10px; font: 400 12.5px/1.5 var(--font-mono); color: var(--ink-3); }
 .prose figcaption b { color: var(--ink-2); font-weight: 500; }
+/* Explanatory diagram: a little narrower than the text, centred */
+.prose .figure--diagram { max-width: 640px; margin-inline: auto; }
+.prose .figure--diagram a { display: block; cursor: zoom-in; }
+.prose .figure--diagram a:hover { background: none; }
+.prose .figure--diagram figcaption { text-align: center; }
 /* Wider-than-text figure for big diagrams */
 .prose .figure--wide { margin-right: calc(-1 * min(12vw, 160px)); }
 
@@ -806,7 +786,6 @@ kbd {
 @media (max-width: 1080px) {
   .article-layout { grid-template-columns: minmax(0, 1fr); }
   .article-aside { position: static; order: -1; }
-  .article-aside .share { display: none; }
   .toc ol { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
   .progress { display: none; }
   .prose { max-width: none; }
@@ -819,12 +798,7 @@ kbd {
   .board { aspect-ratio: 4 / 3; }
   .featured { grid-template-columns: minmax(0, 1fr); }
   .featured__cover { border-right: 0; border-bottom: 1px solid var(--line); }
-  .library { grid-template-columns: minmax(0, 1fr); }
-  .topics { position: static; padding: 14px; }
-  .topics ul { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: thin; }
-  .topic-btn { width: auto; white-space: nowrap; border-color: var(--line); }
-  .topics__note { display: none; }
-  .about, .contact { grid-template-columns: minmax(0, 1fr); }
+  .creds, .contact { grid-template-columns: minmax(0, 1fr); }
   .card--wide { grid-column: auto; }
   .card--wide .card__cover { aspect-ratio: 4 / 3; }
   .article-head__row { flex-direction: column; gap: 16px; }
@@ -852,13 +826,39 @@ kbd {
 }
 
 
-/* 10. MOTION --------------------------------------------------------------- */
+/* 10. MOTION ---------------------------------------------------------------
+   Kept quiet on purpose: short, slow, and only once. Everything here is
+   switched off for visitors who ask for reduced motion. */
 
-/* Subtle fade-up for content as it loads */
+/* Fade-up for the hero as the page loads */
 .reveal { animation: rise .6s cubic-bezier(.2,.7,.2,1) both; }
 .reveal:nth-child(2) { animation-delay: .06s; }
 .reveal:nth-child(3) { animation-delay: .12s; }
 @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+/* Terminal caret (after "whoami", and while the hero name is typed) */
+.caret {
+  display: inline-block; width: .55em; height: 1.1em; margin-left: .2em;
+  vertical-align: -0.2em; background: var(--ink-3);
+  animation: blink 1.2s steps(1) infinite;
+}
+.hero h1 .caret { width: .08em; height: .85em; margin-left: .04em; vertical-align: -0.05em; background: var(--ink); }
+@keyframes blink { 50% { opacity: 0; } }
+
+/* Hero name typed in when the page opens (set up by main.js) */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-type]:not(.is-typed) { visibility: hidden; }   /* avoids a flash before typing starts */
+}
+.typing .ch { opacity: 0; }
+.typing .ch.on { opacity: 1; }
+.hero h1 .mark { background-repeat: no-repeat; background-size: 100% 100%; transition: background-size .7s cubic-bezier(.2,.7,.2,1); }
+.typing .mark { background-size: 0 100%; }
+
+/* Sections fade up once as they scroll into view (set up by main.js) */
+.sr { opacity: 0; transform: translateY(16px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
+.sr.is-in { opacity: 1; transform: none; }
+.sr .certs li, .sr .toolbox .pill { opacity: 0; transform: translateY(6px); transition: opacity .5s ease, transform .5s ease; transition-delay: calc(var(--n, 0) * 70ms + .25s); }
+.sr.is-in .certs li, .sr.is-in .toolbox .pill { opacity: 1; transform: none; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
